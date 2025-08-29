@@ -1,0 +1,16 @@
+name: DSP NPS Bot
+
+on:
+  schedule:
+    - cron: '0 3,12 * * *'  # 9 AM & 6 PM India time (3:30 & 12:30 UTC)
+  workflow_dispatch:  # Allows manual runs
+
+jobs:
+  send-update:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Send Telegram message
+      run: |
+        curl -s -X POST "https://api.telegram.org/bot8449880675:AAH22K4-NB_qBOFH0oYUyHfVV-ghB-wcscU/sendMessage" \
+          -d chat_id="40363923" \
+          -d text="📊 DSP NPS Update via GitHub Actions ✅"
